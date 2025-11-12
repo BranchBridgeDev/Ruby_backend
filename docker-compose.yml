@@ -1,0 +1,41 @@
+services:
+  web:
+    build: .
+    container_name: ruby-backend
+    ports:
+      - "4567:4567"
+    environment:
+      - PORT=4567
+      - RACK_ENV=development
+    volumes:
+      - .:/app
+      - bundle_cache:/usr/local/bundle
+    command: sh -c "bundle install && bundle exec rackup -o 0.0.0.0 -p 4567"
+    restart: unless-stopped
+    networks:
+      - ruby-network
+
+  # Uncomment if you need PostgreSQL database
+  # db:
+  #   image: postgres:15-alpine
+  #   container_name: ruby-backend-db
+  #   environment:
+  #     POSTGRES_USER: postgres
+  #     POSTGRES_PASSWORD: postgres
+  #     POSTGRES_DB: ruby_backend
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   networks:
+  #     - ruby-network
+
+volumes:
+  bundle_cache:
+  # postgres_data:
+
+networks:
+  ruby-network:
+    driver: bridge
+
+
